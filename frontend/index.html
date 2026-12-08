@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102a43">
+  <meta name="description" content="Sign in to FishStock to monitor fishing supply stock and replenishment recommendations.">
+  <title>Sign in | FishStock</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M4 16c3.2-5 7.8-7.5 13.4-7.5 4 0 7.1 1.8 9.1 4.8l2.5-2v9.4l-2.5-2c-2 3-5.1 4.8-9.1 4.8C11.8 23.5 7.2 21 4 16Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <circle cx="20.5" cy="14" r="1.2" fill="currentColor"/>
+            <path d="M9 16h.01" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>FishStock<small>FISHING SUPPLY INVENTORY</small></div>
+      </div>
+      <div class="topbar-actions">
+        <div class="connection"><span class="connection-dot" id="connection-dot"></span><span class="connection-label" id="connection-label">Connecting to SWI-Prolog…</span></div>
+        <div class="account-menu" id="account-box" hidden>
+          <button class="account-trigger" id="account-trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="account-dropdown">
+            <div class="account-avatar" id="account-avatar" aria-hidden="true">FS</div>
+            <div class="account-details">
+              <span class="account-name" id="account-name">Store team</span>
+              <span class="account-role" id="account-role">Workspace</span>
+            </div>
+            <svg class="account-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5.5 7.5 4.5 4.5 4.5-4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="account-dropdown" id="account-dropdown" role="menu" aria-label="Account options" hidden>
+            <div class="account-dropdown-profile">
+              <div class="account-dropdown-avatar" id="account-dropdown-avatar" aria-hidden="true">FS</div>
+              <div class="account-dropdown-details">
+                <strong id="account-dropdown-name">Store team</strong>
+                <span id="account-dropdown-role">Workspace</span>
+              </div>
+            </div>
+            <div class="account-dropdown-divider" aria-hidden="true"></div>
+            <button class="logout-button" id="logout-button" type="button" role="menuitem">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M8 4.5H5.5A1.5 1.5 0 0 0 4 6v8a1.5 1.5 0 0 0 1.5 1.5H8M11.5 13.5 15 10l-3.5-3.5M15 10H8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Log out</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="login-shell" id="login-panel" hidden aria-label="Sign in to FishStock">
+      <aside class="login-story">
+        <div class="story-topline"><span class="story-spark" aria-hidden="true"></span> A clearer view of your inventory</div>
+        <div class="story-copy">
+          <p class="story-kicker">MADE FOR FISHING SUPPLY STORES</p>
+          <h1>Stay ready for the next big catch.</h1>
+          <p class="story-description">Know what’s on the shelf, spot low stock early, and make your next reorder with confidence.</p>
+        </div>
+        <div class="story-insight">
+          <div class="insight-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 17.5 9 12l3.5 3.5L20 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.5 7H20v4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div><strong>Stock, at a glance</strong><span>Clear levels. Smarter reorders.</span></div>
+          <span class="insight-status"><span></span> READY</span>
+        </div>
+        <div class="story-footer"><span>ONE WORKSPACE</span><span class="footer-divider"></span><span>YOUR WHOLE CREW</span></div>
+      </aside>
+      <div class="login-card">
+        <div class="login-heading">
+          <span class="secure-label"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="4.25" y="8.5" width="11.5" height="8" rx="1.8" stroke="currentColor" stroke-width="1.5"/><path d="M6.75 8.5V6.25a3.25 3.25 0 0 1 6.5 0V8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> SECURE SIGN IN</span>
+          <h2>Welcome back</h2>
+          <p>Sign in with the account provided by your store administrator.</p>
+        </div>
+        <div class="notice" id="login-error" role="alert" aria-live="polite"></div>
+        <form class="login-form" id="login-form">
+          <label class="field">Username
+            <input name="username" autocomplete="username" placeholder="Enter your username" autocapitalize="none" spellcheck="false" required>
+          </label>
+          <label class="field">Password
+            <span class="password-control">
+              <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+              <button class="password-toggle" id="password-toggle" type="button" aria-label="Show password" aria-pressed="false">Show</button>
+            </span>
+          </label>
+          <button class="primary-button login-submit" type="submit"><span id="login-button-label">Sign in to FishStock</span><span class="button-arrow" aria-hidden="true">→</span></button>
+        </form>
+        <div class="login-divider"><span></span><i>ACCESS</i><span></span></div>
+        <div class="role-guide">
+          <div class="role-guide-icon" aria-hidden="true">i</div>
+          <p><strong>One sign-in, the right access.</strong><br>Staff can record stock in and out. Admins can also manage products, suppliers, and store accounts.</p>
+        </div>
+        <p class="login-footnote">Your account is protected by a secure session.</p>
+      </div>
+    </section>
+    <div id="app-content" class="app-layout" hidden>
+      <aside class="workspace-sidebar">
+        <div class="sidebar-heading">
+          <div class="sidebar-profile">
+            <div class="sidebar-avatar" id="sidebar-avatar" aria-hidden="true">FS</div>
+            <div class="sidebar-identity">
+              <strong id="sidebar-username">Store team</strong>
+              <span class="sidebar-role-badge" id="sidebar-role">Workspace</span>
+            </div>
+          </div>
+          <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-label="Collapse navigation" aria-expanded="true" aria-controls="workspace-navigation" title="Collapse navigation">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+        <nav class="workspace-navigation" id="workspace-navigation" aria-label="Workspace navigation"></nav>
+        <div class="sidebar-footer">
+          <span class="sidebar-service-dot"></span>
+          <div><strong>Inventory service</strong><span>SWI-Prolog powered</span></div>
+        </div>
+      </aside>
+      <div class="workspace-main">
+      <div class="notice" id="notice" role="alert" aria-live="polite"></div>
+      <section class="dashboard-section" id="dashboard-section">
+      <section class="intro">
+      <div>
+        <span class="dashboard-kicker" id="dashboard-kicker">FISHSTOCK WORKSPACE</span>
+        <h1 id="dashboard-title">Inventory overview</h1>
+        <p id="dashboard-description">Monitor stock levels and get rule-based replenishment recommendations.</p>
+      </div>
+      <div class="intro-tools">
+        <div class="date" id="today"></div>
+        <span class="access-note" id="access-note" hidden>Stock handling access</span>
+        <button class="primary-button add-product-shortcut" id="add-product-shortcut" type="button" hidden>
+          <span aria-hidden="true">+</span> Add product
+        </button>
+      </div>
+    </section>
+    <section class="metrics" aria-label="Inventory summary">
+      <article class="metric">
+        <div class="metric-heading"><div class="metric-label">Products tracked</div><span class="metric-icon products-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4.5 7.25 12 3.5l7.5 3.75v9.5L12 20.5l-7.5-3.75v-9.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m4.75 7.4 7.25 3.7 7.25-3.7M12 11.1v9.1" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span></div>
+        <div class="metric-value" id="product-count">—</div><div class="metric-hint">Items in your inventory</div>
+      </article>
+      <article class="metric">
+        <div class="metric-heading"><div class="metric-label">Units in stock</div><span class="metric-icon units-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m12 3.5 7.5 3.75L12 11 4.5 7.25 12 3.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m4.5 11.25 7.5 3.75 7.5-3.75M4.5 15.25 12 19l7.5-3.75" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+        <div class="metric-value" id="unit-count">—</div><div class="metric-hint">Across all products</div>
+      </article>
+      <article class="metric alert">
+        <div class="metric-heading"><div class="metric-label">Need attention</div><span class="metric-icon attention-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M10.3 4.7a2 2 0 0 1 3.4 0l7 12.1a2 2 0 0 1-1.7 3H5a2 2 0 0 1-1.7-3l7-12.1Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 9v4.5m0 3h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></div>
+        <div class="metric-value" id="attention-count">—</div><div class="metric-hint">At or below reorder point</div>
+      </article>
+      <article class="metric">
+        <div class="metric-heading"><div class="metric-label">Suggested units</div><span class="metric-icon suggested-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4.5 5.5h2l2.1 10.1a1.8 1.8 0 0 0 1.75 1.44h7.1a1.8 1.8 0 0 0 1.75-1.38L20.5 9H7.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10.5" cy="20" r="1.2" fill="currentColor"/><circle cx="17.5" cy="20" r="1.2" fill="currentColor"/><path d="M13.5 5v6m-2.5-2.5 2.5 2.5L16 8.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+        <div class="metric-value" id="suggested-count">—</div><div class="metric-hint">To reach target stock levels</div>
+      </article>
+      </section>
+      <p class="footer-note"><strong>How recommendations work:</strong> Prolog flags products at or below their reorder point and calculates the quantity needed to reach target stock.</p>
+      </section>
+      <section class="panel inventory-panel" id="inventory-panel">
+      <div class="panel-heading">
+        <div><h2>Fishing supply inventory</h2><p id="inventory-description">Update current stock; recommendations recalculate automatically.</p></div>
+        <div class="filters">
+          <input id="search" type="search" placeholder="Search products..." aria-label="Search products">
+          <select id="category" aria-label="Filter by category"><option value="">All categories</option></select>
+        </div>
+      </div>
+      <div class="table-toolbar">
+        <p class="result-summary" id="results-count" aria-live="polite">Loading inventory...</p>
+        <div class="table-toolbar-actions">
+          <button class="attention-filter" id="attention-filter" type="button" aria-pressed="false">
+            <span class="attention-filter-dot" aria-hidden="true"></span>
+            <span id="attention-filter-label">Needs attention</span>
+            <span class="filter-count" id="attention-filter-count">0</span>
+          </button>
+          <button class="clear-filters" id="clear-filters" type="button" hidden>Clear filters</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Product</th><th>Supplier</th><th>Current stock</th><th>Reorder point</th><th>Status</th><th>Suggested order</th><th id="actions-heading" hidden>Actions</th></tr></thead>
+          <tbody id="inventory-body"><tr><td class="empty" colspan="6">Connecting to the Prolog inventory service…</td></tr></tbody>
+        </table>
+      </div>
+      </section>
+      <section class="panel admin-panel" id="admin-panel" hidden>
+      <div class="panel-heading">
+        <div><h2 id="product-form-title">Add a product</h2><p>Create or edit a fishing supply item and its stock thresholds.</p></div>
+      </div>
+      <form id="product-form">
+        <div class="form-grid">
+          <label class="field">Product ID<input name="id" pattern="[A-Za-z0-9_]+" placeholder="e.g. hooks_size_8" required></label>
+          <label class="field">Product name<input name="name" required></label>
+          <label class="field">Category<input name="category" required></label>
+          <label class="field">Supplier<select name="supplier" required><option value="">Choose a supplier</option></select></label>
+          <label class="field">Current stock<input name="stock" type="number" min="0" step="1" required></label>
+          <label class="field">Reorder point<input name="reorder_point" type="number" min="0" step="1" required></label>
+          <label class="field">Target stock<input name="target_stock" type="number" min="0" step="1" required></label>
+          <label class="field">Unit<input name="unit" placeholder="piece, pack, roll..." required></label>
+        </div>
+        <div class="form-actions-row">
+          <button class="primary-button" id="product-submit" type="submit">Add product</button>
+          <button class="secondary-button" id="cancel-edit" type="button" hidden>Cancel edit</button>
+        </div>
+      </form>
+      </section>
+      <section class="panel recommendations-panel" id="recommendations-panel">
+        <div class="panel-heading">
+          <div><h2>Replenishment recommendations</h2><p>Items at or below their reorder point, with quantities to reach target stock.</p></div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Product</th><th>Supplier</th><th>Current stock</th><th>Stock status</th><th>Suggested order</th></tr></thead>
+            <tbody id="recommendations-body"><tr><td class="empty" colspan="5">Loading recommendations...</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="panel stock-movements-panel" id="stock-movements-panel">
+        <div class="panel-heading">
+          <div><h2>Record stock movement</h2><p>Keep inventory accurate when supplies arrive or leave the store.</p></div>
+        </div>
+        <div class="movement-forms">
+          <form class="movement-form stock-in-form" id="stock-in-form" data-type="stock_in">
+            <div class="movement-form-heading"><span class="movement-icon" aria-hidden="true">↓</span><div><h3>Stock in</h3><p>Record a delivery or stock received.</p></div></div>
+            <label class="field">Product<select name="product_id" required><option value="">Choose a product</option></select></label>
+            <label class="field">Quantity received<input name="quantity" type="number" min="1" step="1" required></label>
+            <label class="field">Reference or note <span class="optional-label">Optional</span><input name="reason" maxlength="160" placeholder="e.g. Supplier delivery"></label>
+            <button class="primary-button" type="submit">Record stock in</button>
+          </form>
+          <form class="movement-form stock-out-form" id="stock-out-form" data-type="stock_out">
+            <div class="movement-form-heading"><span class="movement-icon" aria-hidden="true">↑</span><div><h3>Stock out</h3><p>Record a sale, damage, or stock used.</p></div></div>
+            <label class="field">Product<select name="product_id" required><option value="">Choose a product</option></select></label>
+            <label class="field">Quantity released<input name="quantity" type="number" min="1" step="1" required></label>
+            <label class="field">Reason <span class="optional-label">Optional</span><input name="reason" maxlength="160" placeholder="e.g. Store sale"></label>
+            <button class="secondary-button" type="submit">Record stock out</button>
+          </form>
+        </div>
+      </section>
+      <section class="panel history-panel" id="history-panel">
+        <div class="panel-heading">
+          <div><h2>Stock movement history</h2><p>Trace every recorded stock-in, stock-out, and admin adjustment.</p></div>
+          <button class="secondary-button export-history" id="export-history" type="button">Export history CSV</button>
+        </div>
+        <div class="table-toolbar">
+          <p class="result-summary" id="history-count" aria-live="polite">Loading stock history...</p>
+          <select class="history-filter" id="history-type-filter" aria-label="Filter stock movement type">
+            <option value="">All movement types</option>
+            <option value="stock_in">Stock in</option>
+            <option value="stock_out">Stock out</option>
+            <option value="stock_adjustment">Admin adjustment</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Date &amp; time</th><th>Product</th><th>Movement</th><th>Quantity</th><th>Stock after</th><th>Recorded by</th><th>Note</th></tr></thead>
+            <tbody id="history-body"><tr><td class="empty" colspan="7">Loading stock history...</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="panel admin-panel" id="replenishments-panel" hidden>
+        <div class="panel-heading">
+          <div><h2>Replenishment approvals</h2><p>Approve the current Prolog recommendation for each item that needs replenishment.</p></div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Product</th><th>Supplier</th><th>Current stock</th><th>Recommended order</th><th>Action</th></tr></thead>
+            <tbody id="approval-body"><tr><td class="empty" colspan="5">Loading recommendations...</td></tr></tbody>
+          </table>
+        </div>
+        <div class="panel-subheading"><h3>Approved orders</h3><p>Orders approved by an administrator.</p></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Approved</th><th>Product</th><th>Supplier</th><th>Quantity</th><th>Approved by</th><th>Status</th></tr></thead>
+            <tbody id="approved-orders-body"><tr><td class="empty" colspan="6">No replenishment orders approved yet.</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="panel admin-panel" id="suppliers-panel" hidden>
+        <div class="panel-heading">
+          <div><h2>Supplier directory</h2><p>Keep supplier contact details available for product and reorder planning.</p></div>
+        </div>
+        <form class="directory-form" id="supplier-form">
+          <label class="field">Supplier name<input name="name" required></label>
+          <label class="field">Contact person<input name="contact_name"></label>
+          <label class="field">Email<input name="email" type="email"></label>
+          <label class="field">Phone<input name="phone" type="tel"></label>
+          <div class="directory-form-actions">
+            <button class="primary-button" id="supplier-submit" type="submit">Add supplier</button>
+            <button class="secondary-button" id="supplier-cancel" type="button" hidden>Cancel edit</button>
+          </div>
+        </form>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Supplier</th><th>Contact person</th><th>Email</th><th>Phone</th><th>Actions</th></tr></thead>
+            <tbody id="suppliers-body"><tr><td class="empty" colspan="5">Loading suppliers...</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="panel admin-panel" id="users-panel" hidden>
+        <div class="panel-heading">
+          <div><h2>Staff accounts</h2><p>Create staff logins or reset a managed staff password. Passwords are stored as secure hashes.</p></div>
+        </div>
+        <form class="directory-form user-form" id="user-form">
+          <label class="field">Username<input name="username" minlength="3" maxlength="40" pattern="[A-Za-z0-9_.-]+" required></label>
+          <label class="field">Temporary password<input name="password" type="password" minlength="8" autocomplete="new-password" required></label>
+          <div class="directory-form-actions">
+            <button class="primary-button" id="user-submit" type="submit">Create staff account</button>
+            <button class="secondary-button" id="user-cancel" type="button" hidden>Cancel reset</button>
+          </div>
+        </form>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Username</th><th>Account type</th><th>Created</th><th>Actions</th></tr></thead>
+            <tbody id="users-body"><tr><td class="empty" colspan="4">Loading staff accounts...</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="panel admin-panel" id="reports-panel" hidden>
+        <div class="panel-heading">
+          <div><h2>Inventory reports</h2><p>Export current inventory and recorded stock movements for store reporting.</p></div>
+        </div>
+        <div class="report-summary" aria-label="Report totals">
+          <article class="report-stat"><span>Products</span><strong id="report-products">—</strong></article>
+          <article class="report-stat"><span>Units currently in stock</span><strong id="report-units">—</strong></article>
+          <article class="report-stat"><span>Stock movements recorded</span><strong id="report-movements">—</strong></article>
+          <article class="report-stat"><span>Replenishment approvals</span><strong id="report-approvals">—</strong></article>
+        </div>
+        <div class="report-actions">
+          <button class="secondary-button" id="export-inventory" type="button">Download inventory CSV</button>
+          <button class="secondary-button" id="export-report-history" type="button">Download movement history CSV</button>
+        </div>
+      </section>
+      </div>
+    </div>
+  </main>
+  <script src="/app.js" defer></script>
+</body>
+</html>
